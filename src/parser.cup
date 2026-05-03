@@ -1,0 +1,158 @@
+import java_cup.runtime.*;
+
+parser code {:
+    public static String lastSyntaxError = null;
+
+    public static void resetSyntaxError() {
+        lastSyntaxError = null;
+    }
+
+    public static String getSyntaxError() {
+        return lastSyntaxError;
+    }
+
+    public void syntax_error(java_cup.runtime.Symbol cur_token) {
+        if (lastSyntaxError == null) {
+            if (cur_token == null || cur_token.left < 0 || cur_token.right < 0) {
+                lastSyntaxError = "Error sintáctico: falta ';' al final o la sentencia terminó de forma inesperada";
+            } else {
+                String token = (cur_token.value != null)
+                    ? cur_token.value.toString()
+                    : "desconocido";
+
+                lastSyntaxError =
+                    "Error sintáctico en fila " + cur_token.left +
+                    ", columna " + cur_token.right +
+                    ", cerca de: '" + token + "'";
+            }
+        }
+    }
+
+    public void report_error(String message, Object info) {
+    }
+
+    public void report_fatal_error(String message, Object info) {
+        throw new RuntimeException("Parse detenido");
+    }
+
+    public void unrecovered_syntax_error(java_cup.runtime.Symbol cur_token) {
+        syntax_error(cur_token);
+        throw new RuntimeException("Parse detenido");
+    }
+:};
+
+terminal CREATE, TABLE, SELECT, FROM, WHERE, UPDATE, SET, INSERT, INTO, VALUES;
+terminal JOIN, ON, AS, GROUP, BY;
+terminal INT_T, VARCHAR_T, DATETIME_T, DECIMAL_T, CONTEO, SUM;
+terminal PAR_IZQ, PAR_DER, COMA, PUNTOCOMA, PUNTO, ASTERISCO, IGUAL;
+terminal String ID, NUMERO, CADENA;
+
+non terminal programa, lista_sentencias, sentencia;
+non terminal create_stmt, columnas, columna, tipo_dato;
+non terminal select_stmt, select_list, select_item, from_clause, table_ref, join_list, join_item;
+non terminal where_opt, group_by_opt, group_list;
+non terminal condicion, campo;
+non terminal update_stmt, asignaciones, asignacion;
+non terminal insert_stmt, lista_columnas_opt, lista_columnas, lista_valores, valor_simple;
+
+start with programa;
+
+programa ::= lista_sentencias ;
+
+lista_sentencias ::= lista_sentencias sentencia
+                   | sentencia
+                   ;
+
+sentencia ::= create_stmt PUNTOCOMA
+            | select_stmt PUNTOCOMA
+            | update_stmt PUNTOCOMA
+            | insert_stmt PUNTOCOMA
+            ;
+
+create_stmt ::= CREATE TABLE ID PAR_IZQ columnas PAR_DER ;
+
+columnas ::= columnas COMA columna
+           | columna
+           ;
+
+columna ::= ID tipo_dato ;
+
+tipo_dato ::= INT_T
+            | DATETIME_T
+            | VARCHAR_T PAR_IZQ NUMERO PAR_DER
+            | DECIMAL_T PAR_IZQ NUMERO COMA NUMERO PAR_DER
+            ;
+
+select_stmt ::= SELECT select_list from_clause ;
+
+select_list ::= ASTERISCO
+              | select_item
+              | select_list COMA select_item
+              ;
+
+select_item ::= campo
+              | CONTEO PAR_IZQ ASTERISCO PAR_DER
+              | SUM PAR_IZQ campo PAR_DER
+              ;
+
+from_clause ::= FROM table_ref join_list where_opt group_by_opt ;
+where_opt ::= WHERE condicion
+            | 
+            ;
+
+table_ref ::= ID
+            | ID ID
+            | ID AS ID
+            ;
+
+join_list ::= join_list join_item
+            | 
+            ;
+
+join_item ::= JOIN table_ref ON PAR_IZQ condicion PAR_DER ;
+
+group_by_opt ::= GROUP BY group_list
+               | 
+               ;
+
+group_list ::= campo
+             | group_list COMA campo
+             ;
+
+campo ::= ID
+        | ID PUNTO ID
+        ;
+
+condicion ::= campo IGUAL campo
+            | campo IGUAL valor_simple
+            ;
+
+update_stmt ::= UPDATE ID SET asignaciones
+              | UPDATE ID SET asignaciones WHERE condicion
+              ;
+
+asignaciones ::= asignaciones COMA asignacion
+               | asignacion
+               ;
+
+asignacion ::= ID IGUAL valor_simple ;
+
+insert_stmt ::= INSERT INTO ID lista_columnas_opt VALUES PAR_IZQ lista_valores PAR_DER
+              | INSERT INTO ID lista_columnas_opt select_stmt
+              ;
+
+lista_columnas_opt ::= PAR_IZQ lista_columnas PAR_DER
+                     | 
+                     ;
+
+lista_columnas ::= lista_columnas COMA ID
+                 | ID
+                 ;
+
+lista_valores ::= lista_valores COMA valor_simple
+                | valor_simple
+                ;
+
+valor_simple ::= NUMERO
+               | CADENA
+               ;

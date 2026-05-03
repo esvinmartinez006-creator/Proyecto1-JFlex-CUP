@@ -1,0 +1,4 @@
+id,nombre,punteo
+1,Matematica, 100
+2,Programacion,80
+3,Base de Datos,70

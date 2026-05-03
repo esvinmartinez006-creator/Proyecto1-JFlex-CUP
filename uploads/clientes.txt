@@ -1,0 +1,4 @@
+id,nombre,telefono
+1,Juan Perez,55550001
+2,Maria Lopez,55550002
+3,Esvin Yahir,12345678

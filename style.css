@@ -1,0 +1,119 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    font-size: 40px;
+    color: #58a6ff;
+    letter-spacing: 2px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 30px;
+}
+
+/* PANELES */
+.panel {
+    flex: 1;
+}
+
+/* TITULOS */
+.panel h2 {
+    text-align: center;
+    color: #c9d1d9;
+    margin-bottom: 10px;
+}
+
+/* TEXTAREAS */
+textarea {
+    width: 100%;
+    background: #010409;
+    color: #00ffcc;
+    border: 2px solid #30363d;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: Consolas, monospace;
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.2);
+}
+
+/* BOTON */
+button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #238636, #2ea043);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* HOVER BOTON */
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #2ea043, #3fb950);
+    box-shadow: 0 0 10px rgba(0, 255, 100, 0.5);
+}
+
+/* SCROLL BONITO */
+textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 10px;
+}
+
+/* RESULTADO CORRECTO */
+.correcto {
+    color: #00ff88 !important;
+    border: 2px solid #00ff88 !important;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.5) !important;
+}
+
+/* RESULTADO ERROR */
+.error {
+    color: #ff4d4d !important;
+    border: 2px solid #ff4d4d !important;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.5) !important;
+}
+.resultado-ejecucion {
+    margin-top: 15px;
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.tabla-select {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-select th {
+    background: #00ffcc;
+    color: #000;
+    padding: 10px;
+}
+
+.tabla-select td {
+    background: #1a1a1a;
+    color: white;
+    padding: 8px;
+    border: 1px solid #333;
+}
